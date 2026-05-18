@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Three Four education game hub map." />
+    <meta name="theme-color" content="#d9eaba" />
+    <link rel="preload" as="image" href="assets/hub/map-screen.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hub/back-button.png" />
+    <link rel="preload" as="image" href="assets/hub/map-button-1.png" />
+    <link rel="preload" as="image" href="assets/hub/map-button-2.png" />
+    <title>Three Four Map</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hub-shell" aria-label="Three Four Map">
+      <section class="screen screen-map" data-screen="map">
+        <img
+          class="screen-background"
+          src="assets/hub/map-screen.jpg"
+          width="3250"
+          height="1500"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <button class="image-button back-button" type="button" data-route="./index.html" aria-label="Retour a l'accueil">
+          <img src="assets/hub/back-button.png" width="266" height="202" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button map-button-1 button-breathe"
+          type="button"
+          data-route="./scene-1.html"
+          aria-label="Ouvrir la scene 1"
+        >
+          <img src="assets/hub/map-button-1.png" width="567" height="617" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button map-button-2 button-breathe"
+          type="button"
+          data-route="./scene-2.html"
+          aria-label="Ouvrir la scene 2"
+        >
+          <img src="assets/hub/map-button-2.png" width="321" height="252" alt="" draggable="false" decoding="async" />
+        </button>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,418 @@
+:root {
+  --stage-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  user-select: none;
+}
+
+@supports (height: 100svh) {
+  body,
+  .game-shell {
+    height: 100svh;
+    min-height: 100svh;
+  }
+}
+
+.game-shell {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 0;
+}
+
+.game-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2600px;
+  height: 1200px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
+  transform-origin: center center;
+  touch-action: none;
+}
+
+.scene-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 2600px;
+  height: 1200px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hub-back-button {
+  position: absolute;
+  z-index: 80;
+  left: 2.88%;
+  top: 4.5733333333%;
+  width: 8.1723076923%;
+  height: 13.4533333333%;
+  pointer-events: auto;
+  transform-origin: center;
+  filter: drop-shadow(0 8.32px 5.76px rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hub-back-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hub-back-button:hover,
+.hub-back-button:focus-visible {
+  outline: 0;
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 0 6.4px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 10.88px 7.36px rgba(54, 38, 24, 0.2));
+}
+
+.hub-back-button:active {
+  transform: scale(1.12);
+}
+
+.scene-selection {
+  z-index: 20;
+  opacity: 0;
+}
+
+.page-paper {
+  position: absolute;
+  left: 897.6px;
+  top: 27.36px;
+  width: 808px;
+  height: 1140.8px;
+  border: 5.44px solid #111111;
+  border-radius: 29.44px;
+  pointer-events: none;
+  z-index: 2;
+  background: #ffffff;
+}
+
+.page-clip {
+  position: absolute;
+  left: 903.04px;
+  top: 32.8px;
+  width: 797.12px;
+  height: 1129.92px;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 3;
+  background: #ffffff;
+  touch-action: none;
+}
+
+.paint-layer,
+.active-paint-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.paint-layer {
+  z-index: 1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.active-paint-layer {
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.selected-page-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.color-palette,
+.tool-buttons {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+}
+
+.color-button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 179.2px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 10.24px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.color-button:hover,
+.color-button:focus-visible,
+.color-button.is-active {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 5.44px rgba(38, 28, 20, 0.85),
+    0 9.6px 23.68px rgba(48, 31, 21, 0.22);
+  outline: 0;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.tool-button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  filter: drop-shadow(0 8.32px 5.76px rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.tool-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.tool-button:hover,
+.tool-button:focus-visible,
+.tool-button.is-active {
+  outline: 0;
+  transform: translate(-50%, -50%) scale(1.08) rotate(var(--active-tilt, 0deg));
+  filter:
+    drop-shadow(0 0 6.4px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 10.88px 7.36px rgba(54, 38, 24, 0.2));
+}
+
+.tool-brush {
+  left: 2051.84px;
+  top: 654.56px;
+  width: 466.24px;
+  --active-tilt: -2deg;
+}
+
+.tool-pencil {
+  left: 2365.44px;
+  top: 675.84px;
+  width: 259.36px;
+  --active-tilt: 2deg;
+}
+
+.tool-eraser {
+  left: 2033.76px;
+  top: 989.6px;
+  width: 317.12px;
+  --active-tilt: -2deg;
+}
+
+.tool-marker {
+  left: 2364.8px;
+  top: 989.44px;
+  width: 250.72px;
+  --active-tilt: 2deg;
+}
+
+.card-button {
+  position: absolute;
+  z-index: 7;
+  left: 2443.2px;
+  top: 318.4px;
+  width: 201.6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  filter: drop-shadow(0 8.32px 5.76px rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.card-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.card-button:hover,
+.card-button:focus-visible {
+  outline: 0;
+  transform: translate(-50%, -50%) scale(1.08) rotate(2deg);
+  filter:
+    drop-shadow(0 0 6.4px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 10.88px 7.36px rgba(54, 38, 24, 0.2));
+}
+
+.selection-back-button {
+  position: absolute;
+  z-index: 32;
+  left: 180.16px;
+  top: 135.2px;
+  width: 227.52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
+  filter: drop-shadow(0 8.32px 5.76px rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    opacity 160ms ease,
+    transform 150ms ease;
+}
+
+.selection-back-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.selection-back-button:hover,
+.selection-back-button:focus-visible {
+  outline: 0;
+  transform: translate(-50%, -50%) scale(1.08);
+  filter:
+    drop-shadow(0 0 6.4px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 10.88px 7.36px rgba(54, 38, 24, 0.2));
+}
+
+.drawing-select-buttons {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+}
+
+.drawing-select-button {
+  position: absolute;
+  width: 281.6px;
+  height: 403.2px;
+  padding: 0;
+  border: 0;
+  border-radius: 27.2px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.game-stage.is-selecting .drawing-select-button:hover,
+.game-stage.is-selecting .drawing-select-button:focus-visible,
+.game-stage.is-selecting .drawing-select-button.is-active {
+  opacity: 1;
+  outline: 0;
+  transform: translate(-50%, -50%) scale(1.035);
+  box-shadow:
+    0 0 0 5.44px rgba(255, 255, 255, 0.92),
+    0 0 0 10.56px rgba(26, 21, 17, 0.84),
+    0 8.96px 20.8px rgba(0, 0, 0, 0.18);
+}
+
+.page-slot-1 { left: 524.8px; top: 355.2px; }
+.page-slot-2 { left: 912px; top: 355.2px; }
+.page-slot-3 { left: 1299.2px; top: 355.2px; }
+.page-slot-4 { left: 1686.4px; top: 355.2px; }
+.page-slot-5 { left: 2073.6px; top: 355.2px; }
+.page-slot-6 { left: 524.8px; top: 842.88px; }
+.page-slot-7 { left: 912px; top: 842.88px; }
+.page-slot-8 { left: 1299.2px; top: 842.88px; }
+.page-slot-9 { left: 1686.4px; top: 842.88px; }
+.page-slot-10 { left: 2073.6px; top: 842.88px; }
+
+.game-stage.is-selecting .scene-selection {
+  opacity: 1;
+}
+
+.game-stage.is-selecting .drawing-select-button {
+  pointer-events: auto;
+}
+
+.game-stage.is-selecting .selection-back-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.game-stage.is-selecting .page-paper,
+.game-stage.is-selecting .page-clip,
+.game-stage.is-selecting .selected-page-art,
+.game-stage.is-selecting .paint-layer,
+.game-stage.is-selecting .active-paint-layer,
+.game-stage.is-selecting .color-palette,
+.game-stage.is-selecting .tool-buttons,
+.game-stage.is-selecting .card-button {
+  opacity: 0;
+  pointer-events: none;
+}

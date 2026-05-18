@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Three Four photo studio game selection." />
+    <meta name="theme-color" content="#f7dc8c" />
+    <link rel="preload" as="image" href="assets/hub/photo-studio-screen.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hub/back-button.png" />
+    <link rel="preload" as="image" href="assets/hub/photo-studio-button.png" />
+    <title>Three Four Photo Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hub-shell" aria-label="Three Four Photo Studio">
+      <section class="screen screen-photo-studio" data-screen="photo-studio">
+        <img
+          class="screen-background"
+          src="assets/hub/photo-studio-screen.jpg"
+          width="3250"
+          height="1500"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <button class="image-button back-button" type="button" data-route="./map.html" aria-label="Retour a la map">
+          <img src="assets/hub/back-button.png" width="266" height="202" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button photo-studio-button button-breathe"
+          type="button"
+          data-route="./games/photo-studio/index.html"
+          aria-label="Ouvrir le jeu Photo Studio"
+        >
+          <img src="assets/hub/photo-studio-button.png" width="256" height="267" alt="" draggable="false" decoding="async" />
+        </button>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

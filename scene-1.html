@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Three Four bathhouse game selection." />
+    <meta name="theme-color" content="#cceefd" />
+    <link rel="preload" as="image" href="assets/hub/bathhouse-screen.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hub/back-button.png" />
+    <link rel="preload" as="image" href="assets/hub/bathhouse-button-1.png" />
+    <link rel="preload" as="image" href="assets/hub/bathhouse-button-2.png" />
+    <link rel="preload" as="image" href="assets/hub/bathhouse-button-3.png" />
+    <title>Three Four Bathhouse</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hub-shell" aria-label="Three Four Bathhouse">
+      <section class="screen screen-bathhouse" data-screen="bathhouse">
+        <img
+          class="screen-background"
+          src="assets/hub/bathhouse-screen.jpg"
+          width="3250"
+          height="1500"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <button class="image-button back-button" type="button" data-route="./map.html" aria-label="Retour a la map">
+          <img src="assets/hub/back-button.png" width="266" height="202" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button bathhouse-button-1 button-breathe"
+          type="button"
+          data-route="./games/coloring/index.html"
+          aria-label="Ouvrir le jeu de coloriage"
+        >
+          <img src="assets/hub/bathhouse-button-1.png" width="234" height="239" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button bathhouse-button-2 button-breathe"
+          type="button"
+          data-route="./games/cleaning/index.html"
+          aria-label="Ouvrir le jeu de nettoyage"
+        >
+          <img src="assets/hub/bathhouse-button-2.png" width="305" height="186" alt="" draggable="false" decoding="async" />
+        </button>
+
+        <button
+          class="image-button bathhouse-button-3 button-breathe"
+          type="button"
+          data-route="./games/bathbomb/index.html"
+          aria-label="Ouvrir le jeu Bathbomb"
+        >
+          <img src="assets/hub/bathhouse-button-3.png" width="260" height="222" alt="" draggable="false" decoding="async" />
+        </button>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

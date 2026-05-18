@@ -1,0 +1,224 @@
+:root {
+  --stage-ratio: 2.1666666667;
+  --stage-bg: #ffffff;
+  --play-left: 4.4676923077%;
+  --play-top: 65.68%;
+  --play-width: 40.2584615385%;
+  --play-height: 26.5733333333%;
+  --back-left: 2.88%;
+  --back-top: 4.5733333333%;
+  --back-width: 8.1723076923%;
+  --back-height: 13.4533333333%;
+  --map-button-1-left: 43.5097147582%;
+  --map-button-1-top: 43.3497536946%;
+  --map-button-1-width: 17.4452252997%;
+  --map-button-1-height: 41.1553963278%;
+  --map-button-2-left: 62.4431583299%;
+  --map-button-2-top: 24.2274966413%;
+  --map-button-2-width: 9.8801157503%;
+  --map-button-2-height: 16.7935512763%;
+  --bathhouse-button-1-left: 64.8987676056%;
+  --bathhouse-button-1-top: 10.0095328885%;
+  --bathhouse-button-1-width: 7.1963028169%;
+  --bathhouse-button-1-height: 15.9199237369%;
+  --bathhouse-button-2-left: 12.3019366197%;
+  --bathhouse-button-2-top: 39.9428026692%;
+  --bathhouse-button-2-width: 9.3970070423%;
+  --bathhouse-button-2-height: 12.3927550048%;
+  --bathhouse-button-3-left: 74.2737676056%;
+  --bathhouse-button-3-top: 56.1010486177%;
+  --bathhouse-button-3-width: 8.0105633803%;
+  --bathhouse-button-3-height: 14.8236415634%;
+  --photo-studio-button-left: 13.4609146935%;
+  --photo-studio-button-top: 56.6408995081%;
+  --photo-studio-button-width: 7.8819331820%;
+  --photo-studio-button-height: 17.7793394238%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--stage-bg);
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+}
+
+.hub-shell {
+  position: relative;
+  width: min(100vw, calc(100vh * var(--stage-ratio)));
+  aspect-ratio: 16250 / 7500;
+  overflow: hidden;
+  background: var(--stage-bg);
+}
+
+@supports (height: 100dvh) {
+  .hub-shell {
+    width: min(100vw, calc(100dvh * var(--stage-ratio)));
+  }
+}
+
+.screen,
+.screen-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.screen-background {
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.image-button {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+}
+
+.image-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.play-button {
+  left: var(--play-left);
+  top: var(--play-top);
+  width: var(--play-width);
+  height: var(--play-height);
+}
+
+.map-button-1 {
+  left: var(--map-button-1-left);
+  top: var(--map-button-1-top);
+  width: var(--map-button-1-width);
+  height: var(--map-button-1-height);
+}
+
+.map-button-2 {
+  left: var(--map-button-2-left);
+  top: var(--map-button-2-top);
+  width: var(--map-button-2-width);
+  height: var(--map-button-2-height);
+}
+
+.back-button {
+  left: var(--back-left);
+  top: var(--back-top);
+  width: var(--back-width);
+  height: var(--back-height);
+  z-index: 50;
+  filter: drop-shadow(0 0.5vw 0.35vw rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.image-button.back-button:hover,
+.image-button.back-button:focus-visible {
+  outline: 0;
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 0 0.4vw rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0.68vw 0.46vw rgba(54, 38, 24, 0.2));
+}
+
+.image-button.back-button:active {
+  transform: scale(1.12);
+  filter:
+    drop-shadow(0 0 0.4vw rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0.68vw 0.46vw rgba(54, 38, 24, 0.2));
+}
+
+.button-breathe {
+  animation: soft-breathe 2.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+.image-button:focus-visible {
+  outline: 0.45vw solid rgba(28, 73, 92, 0.75);
+  outline-offset: 0.35vw;
+  border-radius: 8%;
+}
+
+.image-button:active {
+  filter: brightness(0.98);
+}
+
+.image-button:disabled {
+  cursor: default;
+}
+
+.bathhouse-button-1 {
+  left: var(--bathhouse-button-1-left);
+  top: var(--bathhouse-button-1-top);
+  width: var(--bathhouse-button-1-width);
+  height: var(--bathhouse-button-1-height);
+}
+
+.bathhouse-button-2 {
+  left: var(--bathhouse-button-2-left);
+  top: var(--bathhouse-button-2-top);
+  width: var(--bathhouse-button-2-width);
+  height: var(--bathhouse-button-2-height);
+}
+
+.bathhouse-button-3 {
+  left: var(--bathhouse-button-3-left);
+  top: var(--bathhouse-button-3-top);
+  width: var(--bathhouse-button-3-width);
+  height: var(--bathhouse-button-3-height);
+}
+
+.photo-studio-button {
+  left: var(--photo-studio-button-left);
+  top: var(--photo-studio-button-top);
+  width: var(--photo-studio-button-width);
+  height: var(--photo-studio-button-height);
+}
+
+@keyframes soft-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-breathe {
+    animation: none;
+  }
+}

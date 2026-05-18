@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Three Four education game hub." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" as="image" href="assets/hub/welcome-screen.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hub/play-button.png" />
+    <title>Three Four Game Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hub-shell" aria-label="Three Four Game Hub">
+      <section class="screen screen-welcome" data-screen="welcome">
+        <img
+          class="screen-background"
+          src="assets/hub/welcome-screen.png"
+          width="3250"
+          height="1500"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <button class="image-button play-button button-breathe" type="button" data-route="./map.html" aria-label="Play">
+          <img src="assets/hub/play-button.png" width="1308" height="399" alt="" draggable="false" decoding="async" />
+        </button>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

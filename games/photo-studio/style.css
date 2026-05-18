@@ -1,0 +1,102 @@
+:root {
+  --stage-ratio: 2.1666666667;
+  --stage-bg: #f5d28a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--stage-bg);
+  touch-action: manipulation;
+}
+
+.game-shell {
+  position: relative;
+  width: min(100vw, calc(100vh * var(--stage-ratio)));
+  aspect-ratio: 16250 / 7500;
+  overflow: hidden;
+  background: var(--stage-bg);
+}
+
+@supports (height: 100dvh) {
+  .game-shell {
+    width: min(100vw, calc(100dvh * var(--stage-ratio)));
+  }
+}
+
+.screen-toggle {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen-toggle:focus-visible {
+  outline: 0;
+}
+
+.game-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.game-back-button {
+  position: absolute;
+  left: 2.88%;
+  top: 4.5733333333%;
+  width: 8.1723076923%;
+  height: 13.4533333333%;
+  z-index: 10;
+  filter: drop-shadow(0 0.5vw 0.35vw rgba(54, 38, 24, 0.12));
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-back-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.game-back-button:hover,
+.game-back-button:focus-visible {
+  outline: 0;
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 0 0.4vw rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0.68vw 0.46vw rgba(54, 38, 24, 0.2));
+}
+
+.game-back-button:active {
+  transform: scale(1.12);
+}
