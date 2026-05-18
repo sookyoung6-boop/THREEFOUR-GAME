@@ -6,6 +6,7 @@
     <meta name="description" content="Three Four bathbomb game." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" as="image" href="assets/screen.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/screen-1.jpg" />
     <link rel="preload" as="image" href="assets/mix-button.png" />
     <link rel="preload" as="image" href="assets/items/item-2.png" />
     <link rel="preload" as="image" href="assets/items/item-3.png" />
@@ -38,14 +39,17 @@
         <video
           id="mixVideo"
           class="game-video"
-          src="assets/mix-video.mp4"
           width="3250"
           height="1500"
           muted
           playsinline
-          preload="metadata"
+          webkit-playsinline
+          preload="auto"
+          poster="assets/screen-1.jpg"
           aria-hidden="true"
-        ></video>
+        >
+          <source src="assets/mix-video.mp4" type="video/mp4" />
+        </video>
 
         <button class="drag-item item-2" type="button" data-result="lavender" aria-label="Ajouter la lavande">
           <img src="assets/items/item-2.png" width="390" height="512" alt="" draggable="false" decoding="async" />

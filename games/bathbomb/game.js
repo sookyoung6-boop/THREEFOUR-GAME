@@ -4,6 +4,7 @@ const mixVideo = document.getElementById("mixVideo");
 const mixButton = document.getElementById("mixButton");
 const fadeCover = document.getElementById("fadeCover");
 const items = Array.from(document.querySelectorAll(".drag-item"));
+const mixFallbackScreen = "assets/screen-1.jpg";
 const defaultResultScreen = "assets/result-default.jpg";
 const resultScreens = {
   chocolate: "assets/result-chocolate.jpg",
@@ -48,13 +49,50 @@ const showImage = async (src) => {
   await loadScreen(src);
 };
 
-const showMixVideo = async () => {
+const prepareMixVideo = () => new Promise((resolve) => {
+  let isResolved = false;
+  let timeoutId = null;
+
+  const finish = (isReady) => {
+    if (isResolved) {
+      return;
+    }
+
+    isResolved = true;
+    window.clearTimeout(timeoutId);
+    mixVideo.removeEventListener("playing", onReady);
+    mixVideo.removeEventListener("canplay", onReady);
+    mixVideo.removeEventListener("loadeddata", onReady);
+    mixVideo.removeEventListener("error", onError);
+    resolve(isReady);
+  };
+
+  const onReady = () => finish(true);
+  const onError = () => finish(false);
+
   mixVideo.pause();
-  mixVideo.currentTime = 0;
+  try {
+    mixVideo.currentTime = 0;
+  } catch (error) {
+    // Some mobile browsers reject seeking before metadata is ready.
+  }
+
   mixVideo.load();
   field.classList.add("is-video");
-  await mixVideo.play().catch(() => {});
-};
+  mixVideo.addEventListener("playing", onReady);
+  mixVideo.addEventListener("canplay", onReady);
+  mixVideo.addEventListener("loadeddata", onReady);
+  mixVideo.addEventListener("error", onError);
+
+  const playPromise = mixVideo.play();
+  if (playPromise) {
+    playPromise.catch(() => finish(false));
+  }
+
+  timeoutId = window.setTimeout(() => {
+    finish(mixVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !mixVideo.paused);
+  }, 2600);
+});
 
 const getItemPosition = (item, fieldRect) => {
   const rect = item.getBoundingClientRect();
@@ -181,10 +219,14 @@ mixButton.addEventListener("click", async () => {
   isMixing = true;
   mixButton.disabled = true;
   fadeCover.classList.add("is-visible");
+  field.classList.add("is-result");
+  const videoReady = prepareMixVideo();
   await wait(560);
 
-  field.classList.add("is-result");
-  await showMixVideo();
+  if (!await videoReady) {
+    await showImage(mixFallbackScreen);
+  }
+
   fadeCover.classList.remove("is-visible");
   await wait(1300);
 
