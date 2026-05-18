@@ -1,6 +1,6 @@
 :root {
   --stage-ratio: 2.1666666667;
-  --stage-bg: #d5f2f8;
+  --stage-bg: #ffffff;
 }
 
 * {
@@ -37,31 +37,196 @@ body {
   }
 }
 
-.screen-toggle {
+.game-field {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.screen-toggle:focus-visible {
-  outline: 0;
 }
 
 .game-screen {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.game-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.game-field.is-video .game-screen {
+  opacity: 0;
+}
+
+.game-field.is-video .game-video {
+  opacity: 1;
+}
+
+.drag-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  z-index: 4;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+  transition:
+    filter 120ms ease,
+    transform 120ms ease;
+}
+
+.drag-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.drag-item:focus-visible {
+  outline: 0;
+}
+
+.drag-item:hover,
+.drag-item:focus-visible {
+  transform: scale(1.04);
+}
+
+.drag-item.is-dragging {
+  z-index: 12;
+  cursor: grabbing;
+  filter: drop-shadow(0 0.7vw 0.5vw rgba(54, 38, 24, 0.22));
+  transform: scale(1.06);
+  transition: none;
+}
+
+.drag-item.is-placed {
+  z-index: 5;
+}
+
+.item-2 {
+  --x: 8.1%;
+  --y: 62.2%;
+  --w: 8.1%;
+}
+
+.item-3 {
+  --x: 18.8%;
+  --y: 7.4%;
+  --w: 10.2%;
+}
+
+.item-4 {
+  --x: 76%;
+  --y: 7.6%;
+  --w: 6.7%;
+}
+
+.item-5 {
+  --x: 77%;
+  --y: 31.1%;
+  --w: 7.2%;
+}
+
+.item-6 {
+  --x: 88.1%;
+  --y: 15.6%;
+  --w: 6.6%;
+}
+
+.item-7 {
+  --x: 86.2%;
+  --y: 48.4%;
+  --w: 9.4%;
+}
+
+.item-8 {
+  --x: 5.6%;
+  --y: 33.2%;
+  --w: 9.3%;
+}
+
+.item-9 {
+  --x: 18.1%;
+  --y: 29.4%;
+  --w: 8.1%;
+}
+
+.item-10 {
+  --x: 18.1%;
+  --y: 63.2%;
+  --w: 9.2%;
+}
+
+.mix-button {
+  position: absolute;
+  left: 66.9230769231%;
+  top: 70.9733333333%;
+  width: 29.44%;
+  z-index: 6;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.mix-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.mix-button:hover,
+.mix-button:focus-visible {
+  outline: 0;
+  transform: scale(1.04);
+  filter: drop-shadow(0 0.52vw 0.38vw rgba(54, 38, 24, 0.18));
+}
+
+.mix-button:active {
+  transform: scale(1.07);
+}
+
+.mix-button:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.game-field.is-result .drag-item,
+.game-field.is-result .mix-button {
+  display: none;
 }
 
 .game-back-button {
@@ -99,4 +264,19 @@ body {
 
 .game-back-button:active {
   transform: scale(1.12);
+}
+
+.fade-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms ease-in-out;
+}
+
+.fade-cover.is-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
