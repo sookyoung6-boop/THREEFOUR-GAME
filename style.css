@@ -17,6 +17,10 @@
   --map-button-2-top: 24.2274966413%;
   --map-button-2-width: 9.8801157503%;
   --map-button-2-height: 16.7935512763%;
+  --map-button-3-left: 80.5230769231%;
+  --map-button-3-top: 18.4%;
+  --map-button-3-width: 16.6153846154%;
+  --map-button-3-height: 26.6%;
   --bathhouse-button-1-left: 64.8987676056%;
   --bathhouse-button-1-top: 10.0095328885%;
   --bathhouse-button-1-width: 7.1963028169%;
@@ -129,6 +133,13 @@ button {
   top: var(--map-button-2-top);
   width: var(--map-button-2-width);
   height: var(--map-button-2-height);
+}
+
+.map-button-3 {
+  left: var(--map-button-3-left);
+  top: var(--map-button-3-top);
+  width: var(--map-button-3-width);
+  height: var(--map-button-3-height);
 }
 
 .back-button {

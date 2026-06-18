@@ -3,29 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Three Four cleaning game placeholder." />
-    <meta name="theme-color" content="#9fe2fb" />
-    <link rel="preload" as="image" href="assets/screen.jpg" fetchpriority="high" />
+    <meta name="description" content="Three Four cleaning game." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" as="image" href="assets/background.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/character-very-dirty.png" />
+    <link rel="preload" as="image" href="assets/character-dirty.png" />
+    <link rel="preload" as="image" href="assets/character-normal.png" />
+    <link rel="preload" as="image" href="assets/character-very-clean.png" />
+    <link rel="preload" as="image" href="assets/tool-brush.png" />
+    <link rel="preload" as="image" href="assets/tool-soap.png" />
+    <link rel="preload" as="image" href="assets/tool-sponge.png" />
+    <link rel="preload" as="image" href="assets/tool-towel.png" />
     <link rel="preload" as="image" href="../../assets/hub/back-button.png" />
     <title>Cleaning Game</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="game-shell" aria-label="Cleaning Game">
-      <img
-        class="game-screen"
-        src="assets/screen.jpg"
-        width="3250"
-        height="1500"
-        alt=""
-        aria-hidden="true"
-        draggable="false"
-        decoding="async"
-        fetchpriority="high"
-      />
+      <section class="game-stage" id="cleaningStage">
+        <img
+          class="game-screen"
+          src="assets/background.jpg"
+          width="3250"
+          height="1500"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          decoding="async"
+          fetchpriority="high"
+        />
+
+        <div
+          class="cleanliness-meter"
+          role="progressbar"
+          aria-label="Progression du nettoyage"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span id="cleanlinessProgress"></span>
+        </div>
+
+        <div class="character-frame" id="characterFrame" aria-hidden="true">
+          <img
+            id="characterImage"
+            src="assets/character-very-dirty.png"
+            width="893"
+            height="1050"
+            alt=""
+            draggable="false"
+            decoding="async"
+          />
+        </div>
+
+        <button class="clean-tool tool-brush" type="button" data-tool="brush" aria-label="Utiliser la brosse">
+          <img src="assets/tool-brush.png" width="466" height="520" alt="" draggable="false" decoding="async" />
+        </button>
+        <button class="clean-tool tool-soap" type="button" data-tool="soap" aria-label="Utiliser le savon">
+          <img src="assets/tool-soap.png" width="520" height="320" alt="" draggable="false" decoding="async" />
+        </button>
+        <button class="clean-tool tool-sponge" type="button" data-tool="sponge" aria-label="Utiliser l'eponge">
+          <img src="assets/tool-sponge.png" width="485" height="520" alt="" draggable="false" decoding="async" />
+        </button>
+        <button class="clean-tool tool-towel" type="button" data-tool="towel" aria-label="Utiliser la serviette">
+          <img src="assets/tool-towel.png" width="520" height="520" alt="" draggable="false" decoding="async" />
+        </button>
+      </section>
+
       <a class="game-back-button" href="../../scene-1.html" aria-label="Retour a la scene Bathhouse">
         <img src="../../assets/hub/back-button.png" width="266" height="202" alt="" draggable="false" decoding="async" />
       </a>
     </main>
+
+    <script src="game.js"></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 :root {
   --stage-ratio: 2.1666666667;
-  --stage-bg: #9fe2fb;
+  --stage-bg: #ffffff;
 }
 
 * {
@@ -37,15 +37,160 @@ body {
   }
 }
 
+.game-stage,
 .game-screen {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
+}
+
+.game-stage {
+  overflow: hidden;
+}
+
+.game-screen {
+  display: block;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.cleanliness-meter {
+  position: absolute;
+  z-index: 7;
+  left: 91.18%;
+  top: 20.6%;
+  width: 2.25%;
+  height: 70.6%;
+  overflow: hidden;
+  border-radius: 999px;
+  border: clamp(2px, 0.16vw, 4px) solid rgba(23, 42, 54, 0.58);
+  background: rgba(235, 251, 255, 0.76);
+  box-shadow:
+    inset 0 0 0 0.18vw rgba(255, 255, 255, 0.76),
+    0 0.42vw 0.4vw rgba(34, 62, 76, 0.16);
+  pointer-events: none;
+}
+
+.cleanliness-meter span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #fff27f 0%, #70e7ff 42%, #1eb7f4 100%);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 180ms ease;
+}
+
+.character-frame {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 14%;
+  width: 38.2%;
+  height: 70%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+
+.character-frame.is-clean-pop {
+  animation: cleanPop 420ms ease both;
+}
+
+.character-frame img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.clean-tool {
+  position: absolute;
+  z-index: 9;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  appearance: none;
+  transform-origin: center;
+  isolation: isolate;
+  transition:
+    filter 120ms ease,
+    transform 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.clean-tool img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.clean-tool:hover,
+.clean-tool:focus-visible {
+  outline: 0;
+  transform: scale(1.04);
+}
+
+.clean-tool.is-guided {
+  animation: softBreathe 2.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+.clean-tool.is-dragging {
+  z-index: 18;
+  animation: none;
+  cursor: grabbing;
+  filter: drop-shadow(0 0.7vw 0.5vw rgba(54, 38, 24, 0.22));
+  transform: scale(1.06);
+  transition: none;
+}
+
+.game-stage.is-ended .clean-tool {
+  pointer-events: none;
+}
+
+.tool-brush {
+  --x: 15.66%;
+  --y: 67.07%;
+  --w: 11.27%;
+}
+
+.tool-soap {
+  --x: 75.13%;
+  --y: 49.87%;
+  --w: 11.14%;
+}
+
+.tool-sponge {
+  --x: 64.82%;
+  --y: 71.49%;
+  --w: 8.83%;
+}
+
+.tool-towel {
+  --x: 76.39%;
+  --y: 71.64%;
+  --w: 9.31%;
 }
 
 .game-back-button {
@@ -54,7 +199,7 @@ body {
   top: 4.5733333333%;
   width: 8.1723076923%;
   height: 13.4533333333%;
-  z-index: 10;
+  z-index: 30;
   filter: drop-shadow(0 0.5vw 0.35vw rgba(54, 38, 24, 0.12));
   transition:
     filter 150ms ease,
@@ -83,4 +228,21 @@ body {
 
 .game-back-button:active {
   transform: scale(1.12);
+}
+
+@keyframes cleanPop {
+  0% { transform: translateX(-50%) scale(1); }
+  45% { transform: translateX(-50%) scale(1.06); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes softBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clean-tool.is-guided {
+    animation: none;
+  }
 }
