@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#bde8f9">
+<title>쓰리포 픽셀 마을</title>
+<style id="opening">
+html,body{margin:0;padding:0}
+body{background:#c1edfc;background-image:linear-gradient(#fff5 2px,transparent 2px),linear-gradient(90deg,#fff5 2px,transparent 2px);background-size:46px 46px;min-height:100dvh;display:grid;place-items:center;color:#412f2b;font:700 17px/1.5 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
+main{min-width:min(310px,82vw);max-width:min(92vw,520px);margin:auto 16px}
+h1{font-size:clamp(29px,5.5vw,46px);margin:6px auto 8px;letter-spacing:-.065em}
+p{margin:0 auto 21px}svg{width:96px;height:82px;overflow:visible}
+svg g{animation:float 2.1s ease-in-out infinite}
+svg g:nth-child(2){animation-delay:-1.35s}
+svg g:nth-child(3){animation-delay:-.67s}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){svg g{animation:none}}
+#loader{height:18px;border:2px solid;border-radius:26px;overflow:hidden;background:#fffdf7;box-shadow:0 3px #402d29;text-align:left}#fill{display:block;height:100%;width:0;background:#ffda64;border-radius:26px}
+button{background:#ffda64;border:2px solid #412f2b;box-shadow:0 3px #412f2b;border-radius:30px;font:inherit;color:inherit;padding:10px 26px;cursor:pointer}
+body{background-color:#91d2ed;background-image:linear-gradient(#fff5 2px,transparent 2px),linear-gradient(90deg,#fff5 2px,transparent 2px);background-size:36px 36px;color:#392640}
+main{box-sizing:border-box;padding:34px 26px 38px;background:#fffbe2;box-shadow:0 0 0 4px #382640,0 0 0 8px #ffd760,0 0 0 11px #382640,0 10px 0 11px #3728425c,inset 0 -6px #f6c697}
+svg{width:90px;height:76px;margin-left:12px}svg g{animation-timing-function:steps(5)}
+h1{text-shadow:0 3px #ffd56a;font-weight:1000}
+#loader,#fill,button{border-radius:0}
+#loader{border:3px solid;box-shadow:0 2px #392640;background:#fff}
+#fill{background:repeating-linear-gradient(to right,#72d9a7 0 14px,#fff7d5 14px 17px);box-shadow:inset 0 4px #fff6,inset 0 -4px #26848952}
+</style>
+</head>
+<body>
+<main>
+<svg aria-hidden="true" viewBox="0 0 29 23" shape-rendering="crispEdges">
+<g><path fill="#382446" d="M4 6H2v2H0v6h2v2h2v2h2v2h2v2h2v1h4v-1h2v-2h2v-2h2v-2h2v-2h2V8h-2V6h-2V4h-6v2h-4V4H4z"/>
+<path fill="#ff7872" d="M4 6h6v2h4V6h6v2h2v6h-2v2h-2v2h-2v2h-2v1h-4v-1H8v-2H6v-2H4v-2H2V8h2z"/><path fill="#d64260" d="M18 12h2v-2h2v4h-2v2h-2v2h-2v2h-2v1h-4v-1H8v-2h4v-2h4v-2h2z"/>
+<path fill="#fffcc7" d="M4 8h4v2H6v2H4z"/></g>
+<g><path fill="#39233e" d="M23 0h2v2h2v2h-2v2h-2V4h-2V2h2z"/><path fill="#ffd758" d="M23 2h2v2h-2z"/></g><g><path fill="#fff" d="M26 14h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></g>
+</svg>
+<h1>쓰리포 픽셀 마을</h1>
+<p id="line" role="status">마을로 가는 중이야!</p>
+<div id="loader" role="progressbar" aria-label="게임 불러오기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
+<button hidden id="retry">다시 열기</button>
+</main>
+<script>
+(async function openGame(){
+ 'use strict';
+ const line=document.getElementById('line'),loader=document.getElementById('loader'),retry=document.getElementById('retry');
+ function fail(text,again=false){
+  line.textContent=text;loader.hidden=true;retry.hidden=!again;retry.onclick=()=>location.reload()
+ }
+ function progress(q){
+  document.getElementById('fill').style.width=q+'%';
+  loader.setAttribute('aria-valuenow',q)
+ }
+ const hash=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(hash))return fail('공유받은 링크를 끝까지 복사해서 다시 열어 줘.');
+ if(!window.crypto?.subtle)return fail('크롬이나 사파리에서 공유받은 링크를 열어 줘.');
+ let decoded;
+ try{
+  const keyBytes=Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
+  const total=4,bytes=new Uint8Array(13955045);
+  let cursor=0,loaded=0;
+  async function worker(){
+   while(cursor<total){
+    const i=cursor++,name='scene-'+String(i).padStart(2,'0')+'.bin';
+    const result=await fetch(name,{referrerPolicy:'no-referrer',credentials:'omit'});
+    if(!result.ok)throw Error('download');
+    const chunk=new Uint8Array(await result.arrayBuffer());
+    if(chunk.byteLength!==Math.min(4325376,bytes.length-i*4325376))throw Error('download');
+    bytes.set(chunk,i*4325376);loaded+=chunk.length;progress(Math.round(loaded/bytes.length*96))
+   }
+  }
+  await Promise.all(Array.from({length:6},()=>worker()));
+  line.textContent='친구들을 불러오는 중이야!';
+  decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode('hohotang-pixel-v1')},key,bytes.subarray(12));
+ }catch(e){return fail(e.name==='OperationError'?'공유받은 링크가 맞는지 확인해 줘.':'연결이 끊겼어. 다시 열어 볼까?',true)}
+ try{
+  const assets=new Map(),source=new Map(),text=new TextDecoder();
+  let end=4+new DataView(decoded).getUint32(0,true);
+  const table=JSON.parse(text.decode(new Uint8Array(decoded,4,end-4)));
+  const types={webp:'image/webp',png:'image/png',jpeg:'image/jpeg',mp3:'audio/mpeg',wav:'audio/wav'};
+  for(const [name,length] of table){
+   const part=new Uint8Array(decoded,end,length);end+=length;
+   const type=types[name.split('.').pop()];
+   if(type)assets.set(name,URL.createObjectURL(new Blob([part],{type}))+'#'+name.split('/').pop());
+   else source.set(name,text.decode(part))
+  }
+  if(end!==decoded.byteLength)throw Error('size');
+  function asset(path){const out=assets.get(path);if(!out)throw Error('asset');return out}
+  const markup=source.get('index.html');
+  const css=Array.from(markup.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),m=>source.get(m[1])).join('\n').replace(/url\((art\/[^)]+)\)/g,(_,path)=>'url("'+asset(path)+'")');
+  const scripts=Array.from(markup.matchAll(/<script src="([^"]+)"/g),m=>source.get(m[1]));
+  if(!scripts.length||scripts.some(x=>!x)||!css)throw Error('source');
+  const style=document.createElement('style');style.textContent=css;
+  const icon=document.createElement('link');icon.rel='icon';
+  const patch=js=>js.replace("const src=n=>artwork(n);","const src=n=>window.hohoFile(artwork(n));")
+   .replace("return 'art/'+n+'.wav'","return window.hohoFile('art/'+n+'.wav')")
+   .replace(/new Audio\('((?:art|voice)\/)'\+(\w+)\+'\.mp3'\)/g,"new Audio(window.hohoFile('$1'+$2+'.mp3'))");
+  const cover=new Image();cover.src=asset('art/town.webp');await cover.decode();progress(98);
+  window.hohoFile=asset;
+  document.title=markup.match(/<title>(.*?)<\/title>/)[1];
+  const first=document.createElement('script');first.textContent=scripts.shift();document.body.append(first);first.remove();
+  if(window.gridProps){await window.gridProps(assets);delete window.gridProps;progress(100)}
+  icon.href=asset('art/three.png');
+  document.getElementById('opening').replaceWith(style,icon);
+  const ui=markup.match(/<body>([\s\S]*?)<script src=/)[1];
+  document.body.innerHTML=ui;
+  for(const js of scripts){
+   const s=document.createElement('script');s.textContent=patch(js);document.body.append(s);s.remove()
+  }
+  decoded=null;source.clear()
+ }catch(e){fail('마을을 불러오지 못했어. 다시 열어 볼까?',true)}
+})();
+</script>
+</body>
+</html>
