@@ -61,12 +61,12 @@ h1{text-shadow:0 3px #ffd56a;font-weight:1000}
  try{
   const keyBytes=Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
-  const total=4,bytes=new Uint8Array(13955045);
+  const total=4,bytes=new Uint8Array(13955527);
   let cursor=0,loaded=0;
   async function worker(){
    while(cursor<total){
     const i=cursor++,name='scene-'+String(i).padStart(2,'0')+'.bin';
-    const result=await fetch(name,{referrerPolicy:'no-referrer',credentials:'omit'});
+    const result=await fetch(name+'?v=2',{referrerPolicy:'no-referrer',credentials:'omit'});
     if(!result.ok)throw Error('download');
     const chunk=new Uint8Array(await result.arrayBuffer());
     if(chunk.byteLength!==Math.min(4325376,bytes.length-i*4325376))throw Error('download');
